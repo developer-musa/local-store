@@ -1,0 +1,30 @@
+CREATE DATABASE IF NOT EXISTS `store` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `store`;
+
+-- Products Table
+CREATE TABLE IF NOT EXISTS `products` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(255) NOT NULL,
+  `barcode` VARCHAR(100) UNIQUE NOT NULL,
+  `buying_price` DECIMAL(10,2) NOT NULL,
+  `sale_price` DECIMAL(10,2) NOT NULL,
+  `image` VARCHAR(255) DEFAULT NULL,
+  `quantity` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Sales Table
+CREATE TABLE IF NOT EXISTS `sales` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `product_id` INT NOT NULL,
+  `product_name` VARCHAR(255) NOT NULL,
+  `quantity` INT NOT NULL,
+  `buying_price` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `sale_price` DECIMAL(10,2) NOT NULL,
+  `total` DECIMAL(10,2) NOT NULL,
+  `profit` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `customer_name` VARCHAR(255) DEFAULT NULL,
+  `customer_phone` VARCHAR(50) DEFAULT NULL,
+  `customer_address` TEXT DEFAULT NULL,
+  `sale_date` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
